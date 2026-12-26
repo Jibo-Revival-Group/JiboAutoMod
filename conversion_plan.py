@@ -12,6 +12,8 @@ from urllib.parse import urlsplit
 
 LIMIT = 65536
 HASH = re.compile(r'[0-9a-f]{64}')
+AUTHORITY = re.compile(r'(?:[a-zA-Z0-9.-]+|\[[a-fA-F0-9:.]+\])(?::[0-9]+)?')
+DNS_LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?')
 
 
 def require(value, code):
@@ -86,20 +88,23 @@ def target(value):
     try:
         parsed = urlsplit(origin)
         require(parsed.scheme in ('http', 'https') and parsed.hostname and
+                AUTHORITY.fullmatch(parsed.netloc) and
                 parsed.username is None and parsed.password is None and
                 not parsed.query and not parsed.fragment and parsed.path in ('', '/') and
                 (parsed.port is None or 1 <= parsed.port <= 65535), 'target_origin')
     except ValueError:
         raise ValueError('target_origin') from None
     require(value['mode'] == 'isolated' or parsed.scheme == 'https', 'provider_https_required')
-    hostname = parsed.hostname.lower().rstrip('.')
-    require(hostname != 'localhost' and not hostname.endswith('.localhost') and
-            not parsed.netloc.endswith(':'), 'robot_reachable_origin_required')
+    hostname = parsed.hostname.lower().removesuffix('.')
+    require(hostname != 'localhost' and not hostname.endswith('.localhost'),
+            'robot_reachable_origin_required')
     try:
         address = ipaddress.ip_address(hostname)
     except ValueError:
-        # Refuse ambiguous integer/short IPv4 spellings which some clients map to loopback.
-        require(not re.fullmatch(r'[0-9.]+', hostname), 'target_address_not_canonical')
+        labels = hostname.split('.')
+        require(len(hostname) <= 253 and all(DNS_LABEL.fullmatch(label) for label in labels), 'target_dns_name')
+        # Some clients interpret a numeric last DNS label as an IPv4 address.
+        require(not re.fullmatch(r'[0-9]+|0x[0-9a-f]*', labels[-1]), 'target_address_not_canonical')
     else:
         mapped = getattr(address, 'ipv4_mapped', None)
         require(not address.is_loopback and not address.is_unspecified and
