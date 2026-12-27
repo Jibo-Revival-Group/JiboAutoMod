@@ -31,6 +31,13 @@ existing/unwritable output. No existing plan is overwritten. Standard output
 contains the canonical plan hash and bounded status fields, not input paths or
 credentials. A future GUI can consume the same `plan()` contract.
 
+When your server's setup tool supplies an independently verified target file
+SHA-256, add `--target-file-sha256 TARGET_FILE_SHA256`. Use the 64 lowercase
+hex characters from that verification. The planner checks the exact bytes
+it reads and refuses a mismatch before creating the plan. The plan's
+`targetSha256` identifies the parsed target in canonical JSON. To pin the
+file, use the verified file hash.
+
 Cross-OS contract tests cover plan/export behavior. They are not USB-driver,
 exploit, hardware conversion, recovery or installed-runtime certification.
 Host prerequisites and the selected writer's actual support remain separate.

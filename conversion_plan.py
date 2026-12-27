@@ -39,10 +39,13 @@ def no_duplicates(pairs):
     return result
 
 
-def read_input(path):
+def read_input(path, expected_file_sha256=None):
     with Path(path).open('rb') as stream:
         raw = stream.read(LIMIT + 1)
     require(len(raw) <= LIMIT, 'input_too_large')
+    if expected_file_sha256 is not None:
+        require(HASH.fullmatch(expected_file_sha256) and hashlib.sha256(raw).hexdigest() == expected_file_sha256,
+                'input_file_sha256')
     return json.loads(raw.decode('utf-8'), object_pairs_hook=no_duplicates,
                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite_input')))
 
@@ -156,15 +159,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inventory', required=True, type=Path)
     parser.add_argument('--target', required=True, type=Path)
+    parser.add_argument('--target-file-sha256', help='Verify the exact target file bytes before planning.')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     try:
-        value = plan(read_input(args.inventory), read_input(args.target))
+        value = plan(read_input(args.inventory), read_input(args.target, args.target_file_sha256))
         export(value, args.output)
     except FileExistsError:
         parser.exit(2, 'Output already exists; choose a new plan file.\n')
     except (ValueError, OSError, UnicodeError):
-        parser.exit(2, 'Invalid preparation input or output; see Docs/conversion-preparation.md.\n')
+        parser.exit(2, 'Invalid preparation input, target file hash, or output; see Docs/conversion-preparation.md.\n')
     print(json.dumps({'planExported': True, 'planSha256': digest(value),
                       'preparationBlockers': value['preparationBlockers'],
                       'readyForApply': False, 'deviceWritesPerformed': False,
