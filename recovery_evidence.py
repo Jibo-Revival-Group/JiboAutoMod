@@ -105,11 +105,23 @@ def check(audit, files, base_directory, checked_at=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ('inventory', 'files', 'output'):
+    for option in ('inventory', 'output'):
         parser.add_argument('--' + option, required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--files', type=Path, help='Read paths from a recovery file map.')
+    source.add_argument('--backup', action='append', nargs=2, metavar=('KIND', 'PATH'),
+                        help='Supply a retained file directly. Repeat for every backup kind in the inventory.')
     args = parser.parse_args()
     try:
-        result = check(preparation.read_input(args.inventory), preparation.read_input(args.files), args.files.absolute().parent)
+        require(args.output.parent.is_dir() and not args.output.exists() and not args.output.is_symlink())
+        if args.files is not None:
+            files = preparation.read_input(args.files)
+            base_directory = args.files.absolute().parent
+        else:
+            files = {'schema': 'openjibo.recovery-files.v1',
+                     'files': [{'kind': kind, 'path': path} for kind, path in args.backup]}
+            base_directory = Path.cwd()
+        result = check(preparation.read_input(args.inventory), files, base_directory)
         preparation.export(result, args.output)
     except (ValueError, OSError, UnicodeError, RecursionError):
         parser.exit(2, 'Recovery file check refused; check retained files, inventory and new output. See Docs/recovery-file-check.md.\n')
