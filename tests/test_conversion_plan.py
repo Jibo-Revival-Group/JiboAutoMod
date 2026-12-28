@@ -1,6 +1,8 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -90,6 +92,30 @@ class Preparation(unittest.TestCase):
             for raw in (b'{"schema":1,"schema":2}', b' '*65537, b'{"n":NaN}'):
                 source.write_bytes(raw)
                 with self.assertRaises(ValueError):P.read_input(source)
+
+    def test_cli_binds_the_plan_to_verified_target_file_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit, target, output = (root / name for name in ('inventory.json', 'target.json', 'plan.json'))
+            audit.write_bytes(P.canonical(self.audit))
+            raw = P.canonical(self.target) + b'\n'
+            target.write_bytes(raw)
+            expected = hashlib.sha256(raw).hexdigest()
+            args = [sys.executable, '-I', '-B', P.__file__, '--inventory', str(audit),
+                    '--target', str(target), '--output', str(output), '--target-file-sha256']
+            invalid = subprocess.run([*args, 'broken'], capture_output=True, timeout=10)
+            self.assertEqual(invalid.returncode, 2)
+            self.assertFalse(output.exists())
+            target.write_bytes(raw + b'\n')
+            stale = subprocess.run([*args, expected], capture_output=True, timeout=10)
+            self.assertEqual(stale.returncode, 2)
+            self.assertFalse(output.exists())
+            target.write_bytes(raw)
+            subprocess.run([*args, expected], capture_output=True, check=True, timeout=10)
+            plan = json.loads(output.read_bytes())
+            self.assertEqual(plan['target'], self.target)
+            self.assertEqual(plan['targetSha256'], P.digest(self.target))
+            self.assertFalse(plan['readyForApply'])
 
 
 if __name__ == '__main__':unittest.main()
