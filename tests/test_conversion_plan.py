@@ -50,10 +50,23 @@ class Preparation(unittest.TestCase):
                        'http://127.0.0.2', 'http://127.1', 'http://2130706433',
                        'http://[::1]', 'http://[::ffff:127.0.0.1]', 'http://example.com:',
                        'http://example.com:99999',
+                       'https://[fd00::20]ignored', 'https://[fd00::20]ignored:8443',
+                       'https://gateway..example', 'https://gateway.example..',
+                       'https://api_bad.example', 'https://-gateway.example',
+                       'https://0x7f000001', 'https://0x7f.0.0.1',
                        'https://example.com/%2e%2e', 'https://example.com\\foreign'):
             with self.subTest(origin=origin), self.assertRaises(ValueError):
                 P.plan(self.audit, {**self.target, 'apiOrigin': origin})
         with self.assertRaises(ValueError):P.plan(self.audit, {**self.target, 'password': 'secret'})
+
+    def test_preserves_supported_origins_exactly(self):
+        for origin in ('https://Gateway.Example.:8443/', 'http://[FD00::20]:8080',
+                       'http://gateway.local:8080', 'https://192.0.2.20'):
+            with self.subTest(origin=origin):
+                selection = {**self.target, 'apiOrigin': origin}
+                plan = P.plan(self.audit, selection)
+                self.assertEqual(plan['target']['apiOrigin'], origin)
+                self.assertEqual(plan['targetSha256'], P.digest(selection))
 
     def test_rejects_duplicate_backup_kinds_invalid_hash_size_and_time(self):
         cases = [dict(backups=self.audit['backups'] * 2), dict(auditEvidenceSha256='bad'),

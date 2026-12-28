@@ -6,6 +6,7 @@ README reference are not shipped by the restructured Dev branch.
 
 | Entry point | Windows | macOS | Linux | What passing means |
 | --- | --- | --- | --- | --- |
+| Conversion Preview app | Packaged x64 CI | Packaged Intel and Apple Silicon CI | Packaged x64 CI | Builds and checks the extracted sample journey on each host. Release signing and physical conversion have separate acceptance. |
 | Offline preview `demo_review.py` and host launchers | Extracted demo/launcher CI | Extracted demo/launcher CI | Extracted demo/launcher CI | Runs synthetic review with Python 3.9+; no native components, real credentials or robot required |
 | `review_request.py` | One-command review CI | One-command review CI | One-command review CI | Generates pinned v2 requests from prepared retained inputs and explicit partitions; no acquisition or apply |
 | `conversion_plan.py` | Plan/export contracts in CI | Plan/export contracts in CI | Plan/export contracts in CI | Validates supplied preparation fields and exports a new plan; never applies it |
