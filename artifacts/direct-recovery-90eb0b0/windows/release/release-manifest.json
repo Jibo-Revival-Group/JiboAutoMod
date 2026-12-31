@@ -1,0 +1,288 @@
+{
+  "completeConversionPlan": false,
+  "files": [
+    {
+      "file": "CONTRIBUTING.md",
+      "sha256": "91c1bbc095290b206e63702dc63cf8bef97aadec46cb0542611145d776bea9f3",
+      "sizeBytes": 1281
+    },
+    {
+      "file": "Docs/bounded-capture-adapter.md",
+      "sha256": "96c8c8c53374be2fdda17bdcb77caa7790f18d2b337d2b871fec5e2c35432ba4",
+      "sizeBytes": 9760
+    },
+    {
+      "file": "Docs/capture-candidate.md",
+      "sha256": "e0dafd6360ab8c94afe776d58637360c999efd49f6a2f566f38275cfddc8e5f9",
+      "sizeBytes": 5545
+    },
+    {
+      "file": "Docs/capture-process-cleanup.md",
+      "sha256": "efe835fad2f6bd416a3eef1096c8ccaef957faff3e139dc47bb982d62c521274",
+      "sizeBytes": 6050
+    },
+    {
+      "file": "Docs/conversion-preparation.md",
+      "sha256": "694398c362ac7ce69a1913162c150ccabbb2ddeb354ff8a373271d7b030f835d",
+      "sizeBytes": 6300
+    },
+    {
+      "file": "Docs/conversion-review-bundle.md",
+      "sha256": "2d8eeb56836eefc45c81e91c22b26d0261a2d5f7951a4bafbe6db0d87823ab6f",
+      "sizeBytes": 13462
+    },
+    {
+      "file": "Docs/endpoint-file-preview.md",
+      "sha256": "d968eda3363bedb68b1fb93aedc097c6740c2923483c36b61dae3f39692fe3be",
+      "sizeBytes": 6870
+    },
+    {
+      "file": "Docs/firewall-sector-preview.md",
+      "sha256": "d4073fdab9cee7bcb456a1d802518a86dcd07dcda46dba63645f8b29bfd0e186",
+      "sizeBytes": 6921
+    },
+    {
+      "file": "Docs/full-storage-backup.md",
+      "sha256": "8027f0eb7f225e349e67aec7e18ebac2f7e09815a770318f43dd79b1035fe5ea",
+      "sizeBytes": 7591
+    },
+    {
+      "file": "Docs/gpt-recovery-audit.md",
+      "sha256": "b190bd01923022b3f5ccebee04c3dc5de57f19d9ed71120da8be35bc3cb79104",
+      "sizeBytes": 4320
+    },
+    {
+      "file": "Docs/host-support.md",
+      "sha256": "e34999e9810cdf1cfb2b4020f72eb4f5abd310e410740065258a913cd907f296",
+      "sizeBytes": 5922
+    },
+    {
+      "file": "Docs/offline-preview.md",
+      "sha256": "137c7120602d70ccc800ff85e1f6005e60d16dfd1f02f055bf26c138083294e0",
+      "sizeBytes": 3982
+    },
+    {
+      "file": "Docs/oobe-storage-intake.md",
+      "sha256": "5b4bb5258a538ef3c7efa006f7383f6ca49202faf20180ead18e83b548666c43",
+      "sizeBytes": 6242
+    },
+    {
+      "file": "Docs/primary-gpt-audit.md",
+      "sha256": "1b293ea3f2b50b35b6771ec7cee720dcd755bc9e20fc69a2b31961ed8aa8f1a3",
+      "sizeBytes": 5183
+    },
+    {
+      "file": "Docs/read-only-capture-build.md",
+      "sha256": "106a175adfd21336c4f4103fff57dba27a60ba844abcc67b9efdbda670eec3a2",
+      "sizeBytes": 9141
+    },
+    {
+      "file": "Docs/recovery-file-check.md",
+      "sha256": "351c17867e29635f706ab95505bc25733bccfce4038d288c674bcb5b120f53f9",
+      "sizeBytes": 5971
+    },
+    {
+      "file": "Docs/storage-file-evidence.md",
+      "sha256": "a56f02c93bbf1216869c49b0760d23d1638a3fef3947f65b89e79b7ad80f9fb1",
+      "sizeBytes": 7119
+    },
+    {
+      "file": "README.md",
+      "sha256": "71f4ec2fecfe53616c780c9111be9777d0eb0cc520725dc1ab1ac2abbe553ba2",
+      "sizeBytes": 3997
+    },
+    {
+      "file": "Run-Demo.cmd",
+      "sha256": "847dc01fae3366f3adca2fee1e10c6c3b629569dc494d45ea59a97932df1cb05",
+      "sizeBytes": 260
+    },
+    {
+      "file": "capture_adapter.py",
+      "sha256": "447602d780c0de921d80a5802b0bd37944ecc1ae243f2c4b8e272e464495ec1e",
+      "sizeBytes": 23498
+    },
+    {
+      "file": "capture_audit.py",
+      "sha256": "e9dadf4c9c97ef394d492eb3fe16c5e16369f3faefa794881e5b3e86f68f0b69",
+      "sizeBytes": 4280
+    },
+    {
+      "file": "capture_bundle.py",
+      "sha256": "a6afe9ef885952fe3b4caa0ec5b1e114b3f1814610ad17d2e2b4c31395e6923f",
+      "sizeBytes": 12230
+    },
+    {
+      "file": "capture_process.py",
+      "sha256": "9d21ac7d76c6665e00c378bf6b3bc8ffb3b86a7c59baf21696dd79dddb7402a1",
+      "sizeBytes": 16854
+    },
+    {
+      "file": "conversion_plan.py",
+      "sha256": "c6134a247e7fc7d88986664a18eb6127304bc8929bc63e077c4f4a37492bb922",
+      "sizeBytes": 8335
+    },
+    {
+      "file": "conversion_review.py",
+      "sha256": "e8afea3a77e9914c29caae65aeecfcf0a6eecc84226b7809e7d819516219f61d",
+      "sizeBytes": 20871
+    },
+    {
+      "file": "demo/oobe/full-storage.bin",
+      "sha256": "1266d3c1c3f5a642cc64e05b41c8ff4d4c3be8b678bd94cbdee7175b0e8e31fd",
+      "sizeBytes": 2097152
+    },
+    {
+      "file": "demo/oobe/intake-input.json",
+      "sha256": "0e7710d916f4b9664ec46a61871a1e197596b5135762a421d34fd7cee8817bbe",
+      "sizeBytes": 316
+    },
+    {
+      "file": "demo/retained/audit.json",
+      "sha256": "31d9157cd21c2dabb69c865a678aa253bc3cb2ff7d5604407970adf2d63c2227",
+      "sizeBytes": 1044
+    },
+    {
+      "file": "demo/retained/calibration.bin",
+      "sha256": "dcdbc1f810b57c5745662a9d3f9914df51e184709e9e630cb8912a36067deb12",
+      "sizeBytes": 26
+    },
+    {
+      "file": "demo/retained/endpoint-input.json",
+      "sha256": "18cbf9846b55e78c91e61b655dbab32670e6780a741e442ffefa67726bb801dd",
+      "sizeBytes": 372
+    },
+    {
+      "file": "demo/retained/firewall-input.json",
+      "sha256": "9cae9128b2e9c20da246a3a2575e11ab3fb5d2fc3d230a005874396164fec050",
+      "sizeBytes": 443
+    },
+    {
+      "file": "demo/retained/full-storage.bin",
+      "sha256": "0cd737891d72b2245806e50eeaf94e092abf3aace8846176cb1bf1cb0b8efd0f",
+      "sizeBytes": 2097152
+    },
+    {
+      "file": "demo/retained/gpt-prefix.bin",
+      "sha256": "435d4cb64526506bb5b9d1bee7ec2a8acfa20f7c398dae74e767fee1c8487a01",
+      "sizeBytes": 17408
+    },
+    {
+      "file": "demo/retained/inventory.json",
+      "sha256": "6c3d5069d94640463dad567967921dee51b2ef04413c284da1999faf0fcf338b",
+      "sizeBytes": 534
+    },
+    {
+      "file": "demo/retained/jetstream.json",
+      "sha256": "659a5b725f7f0c7f7c0a4d58a2a9709fa6582ced032cb10f70441fdecb9a08bc",
+      "sizeBytes": 343
+    },
+    {
+      "file": "demo/retained/recovery-files.json",
+      "sha256": "a12a2a1febcb3c6e15d5ea89e3fe81cc74cb93299f98480377d4650aa62a4e9f",
+      "sizeBytes": 148
+    },
+    {
+      "file": "demo/retained/rootfsA.img",
+      "sha256": "9091298afbdd72deb6bac368722c424abec81c56d9c1bd39891fa3c66345ba7c",
+      "sizeBytes": 65536
+    },
+    {
+      "file": "demo/retained/rootfsB.img",
+      "sha256": "9091298afbdd72deb6bac368722c424abec81c56d9c1bd39891fa3c66345ba7c",
+      "sizeBytes": 65536
+    },
+    {
+      "file": "demo/retained/target.json",
+      "sha256": "508ba4c0773f26ed01cc6c39938dc689dca0e646d34d980365b4269ae0eb83f4",
+      "sizeBytes": 136
+    },
+    {
+      "file": "demo_review.py",
+      "sha256": "b72fb9e15e5f91142ae18216d600e0e60dc09a193869097d120544a2f42421a4",
+      "sizeBytes": 2948
+    },
+    {
+      "file": "endpoint_preview.py",
+      "sha256": "28705a32ffffa6567a878337f65aca625f936d77e090e55c93e6d179d15ea1a1",
+      "sizeBytes": 10328
+    },
+    {
+      "file": "ext4_path.py",
+      "sha256": "7ca1443579128b0b4336d5319d8c8f320339b55dd243e5a8df45c05e5a4daf45",
+      "sizeBytes": 13671
+    },
+    {
+      "file": "firewall_patch.py",
+      "sha256": "22f32e5ed115e74751644bc495fcd1597e215c995fdccc6b241cbdacc0b244a1",
+      "sizeBytes": 11466
+    },
+    {
+      "file": "firewall_preview.py",
+      "sha256": "68ba87c009043986d0289e8811bec7523a953dbfe8675bfd505b22759b55d1f7",
+      "sizeBytes": 13416
+    },
+    {
+      "file": "gpt_audit.py",
+      "sha256": "1d7c3965730b8fd3e3cfcc488921c196869e454e084381fd6dc24b07237725a4",
+      "sizeBytes": 3529
+    },
+    {
+      "file": "gpt_layout.py",
+      "sha256": "7020a21d458ce3c72a532204c5fdbb538a30fdb9705d6041b6b12bcdbb027d92",
+      "sizeBytes": 4514
+    },
+    {
+      "file": "gpt_recovery.py",
+      "sha256": "145457bc0cffabe88ab295abedc116b9e254438534bff8b18e6836322cec2835",
+      "sizeBytes": 8037
+    },
+    {
+      "file": "oobe_intake.py",
+      "sha256": "7c8a0c6afc289f3ec70e7e40dc0ec9c569b60f136c7c8c8e46bcd917828c9916",
+      "sizeBytes": 12022
+    },
+    {
+      "file": "pe_imports.py",
+      "sha256": "0b78925655d5e9e6df77f331d6e72899023e38abebc4650489f97ef65921611c",
+      "sizeBytes": 3224
+    },
+    {
+      "file": "profiles/S21firewall.v1",
+      "sha256": "cb34db864fee2e6725fa09a293c60fff003b87348a16553419926ee7cc1a1cc8",
+      "sizeBytes": 3225
+    },
+    {
+      "file": "recovery_evidence.py",
+      "sha256": "326817161b8594c47d13bb887525a94358e7e0f202406ae758fba6a0a0801fea",
+      "sizeBytes": 6653
+    },
+    {
+      "file": "review_request.py",
+      "sha256": "565e55296c73d2903811c9882de7c10b1e3a4e136e35459569373c2a4476c1c7",
+      "sizeBytes": 3381
+    },
+    {
+      "file": "run-demo.sh",
+      "sha256": "6d9cd1883a4cc91f5ef24e138379b11f69b94676b0875d10e169d01f64c1f098",
+      "sizeBytes": 96
+    },
+    {
+      "file": "storage_capacity.py",
+      "sha256": "155c35236e11eea61624070c3d3dfb6140ca94fc7e732e7031d75de33d4d1cc9",
+      "sizeBytes": 8297
+    },
+    {
+      "file": "storage_evidence.py",
+      "sha256": "ff322a4d97b49b6e0a282b1ac1ca93c8e6c9e725eebd6c058ad00b177caa26fe",
+      "sizeBytes": 10204
+    }
+  ],
+  "hardwareCompatibilityVerified": false,
+  "pythonMinimum": "3.9",
+  "readyForApply": false,
+  "schema": "openjibo.offline-review-release.v1",
+  "scope": "Portable offline review preview; synthetic demo; no native binaries or device payloads",
+  "sourceRevision": "90eb0b09e849fbed9e8a805440f8549c79662997",
+  "sourceTextNormalization": "CRLF-to-LF for Python and Markdown; signature profile unchanged",
+  "syntheticDemo": true
+}

@@ -1,0 +1,159 @@
+From 90eb0b09e849fbed9e8a805440f8549c79662997 Mon Sep 17 00:00:00 2001
+From: Jacob Dubin <jacob.dubin@transcendentsoftware.com>
+Date: Sat, 26 Dec 2026 20:45:06 -0600
+Subject: [PATCH] Accept direct retained backup paths for offline recovery
+ checks
+
+---
+ Docs/recovery-file-check.md     | 17 +++++++++++++++--
+ recovery_evidence.py            | 16 ++++++++++++++--
+ tests/check_offline_release.py  | 15 ++++++++++++++-
+ tests/test_recovery_evidence.py | 34 +++++++++++++++++++++++++++++++++
+ 4 files changed, 77 insertions(+), 5 deletions(-)
+
+diff --git a/Docs/recovery-file-check.md b/Docs/recovery-file-check.md
+index 230f847..624d018 100644
+--- a/Docs/recovery-file-check.md
++++ b/Docs/recovery-file-check.md
+@@ -18,7 +18,19 @@ calibration and affected-storage or full-storage. Do not generate expected hashe
+ from a damaged copy merely to make the comparison pass. The checker requires a
+ path for every declared backup and refuses missing or extra kinds.
+ 
+-Create a separate local file map. This example uses relative paths, resolved
++For a one-time check, give each backup path directly. Relative paths in this
++form start from the current directory. Quote paths with spaces.
++
++```powershell
++py -3 recovery_evidence.py --inventory inventory.json --backup calibration "backups/calibration.bin" --backup full-storage "backups/full storage.bin" --output recovery-check-001.json
++```
++
++On macOS and Linux use `python3` in place of `py -3`. Match the kinds in your
++inventory. For example, use `--backup affected-storage PATH` if the inventory
++declares that kind. If it declares both storage kinds, supply both.
++
++For a repeatable check, use `--files` with a local file map instead of
++`--backup`. This example uses relative paths, resolved
+ against the directory containing the map, independently of the current directory:
+ 
+ ```json
+@@ -47,7 +59,8 @@ py -3 recovery_evidence.py --inventory inventory.json --files recovery-files.jso
+ python3 recovery_evidence.py --inventory inventory.json --files recovery-files.json --output recovery-check-001.json
+ ```
+ 
+-Choose a new output in an existing directory. Exit 0 means all declared file
++Choose a new output in an existing directory. The checker refuses an occupied
++receipt path before hashing the backups. Exit 0 means all declared file
+ bytes matched and a receipt was exported. Exit 2 means the check or export was
+ refused. Existing receipts are never overwritten, and failed checks export no
+ receipt. Errors are bounded and do not echo paths or input values. Large images
+diff --git a/recovery_evidence.py b/recovery_evidence.py
+index 65c5cfc..4926ff7 100644
+--- a/recovery_evidence.py
++++ b/recovery_evidence.py
+@@ -105,11 +105,23 @@ def check(audit, files, base_directory, checked_at=None):
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    for option in ('inventory', 'files', 'output'):
++    for option in ('inventory', 'output'):
+         parser.add_argument('--' + option, required=True, type=Path)
++    source = parser.add_mutually_exclusive_group(required=True)
++    source.add_argument('--files', type=Path, help='Read paths from a recovery file map.')
++    source.add_argument('--backup', action='append', nargs=2, metavar=('KIND', 'PATH'),
++                        help='Supply a retained file directly. Repeat for every backup kind in the inventory.')
+     args = parser.parse_args()
+     try:
+-        result = check(preparation.read_input(args.inventory), preparation.read_input(args.files), args.files.absolute().parent)
++        require(args.output.parent.is_dir() and not args.output.exists() and not args.output.is_symlink())
++        if args.files is not None:
++            files = preparation.read_input(args.files)
++            base_directory = args.files.absolute().parent
++        else:
++            files = {'schema': 'openjibo.recovery-files.v1',
++                     'files': [{'kind': kind, 'path': path} for kind, path in args.backup]}
++            base_directory = Path.cwd()
++        result = check(preparation.read_input(args.inventory), files, base_directory)
+         preparation.export(result, args.output)
+     except (ValueError, OSError, UnicodeError, RecursionError):
+         parser.exit(2, 'Recovery file check refused; check retained files, inventory and new output. See Docs/recovery-file-check.md.\n')
+diff --git a/tests/check_offline_release.py b/tests/check_offline_release.py
+index 3ca5444..531150d 100644
+--- a/tests/check_offline_release.py
++++ b/tests/check_offline_release.py
+@@ -68,6 +68,18 @@ def main():
+     assert recovery['fullStorage']['sha256']==sha((extracted/'demo/retained/full-storage.bin').read_bytes())
+     audit_path=root/'standalone-gpt-recovery.json'
+     disk=extracted/'demo/retained/full-storage.bin'
++    retained = disk.parent
++    file_map = json.loads((retained/'recovery-files.json').read_bytes())
++    receipt_path = root/'direct-recovery-check.json'
++    recovery_cmd = [sys.executable, '-I', '-B', str(extracted/'recovery_evidence.py'),
++                    '--inventory', str(retained/'inventory.json'), '--output', str(receipt_path)]
++    for item in file_map['files']:
++        recovery_cmd.extend(['--backup', item['kind'], str(retained/item['path'])])
++    checked = subprocess.run(recovery_cmd, cwd=root, capture_output=True, timeout=30)
++    assert checked.returncode == 0, checked.stderr
++    direct = json.loads(receipt_path.read_bytes())
++    assert direct['fileBytesMatchedSuppliedInventory'] and not direct['readyForApply']
++    assert all('path' not in file for file in direct['files'])
+     audit_args=[sys.executable,'-I','-B',str(extracted/'gpt_recovery.py'),'--full-storage',str(disk),
+                 '--disk-sectors','4096','--expected-sha256',sha(disk.read_bytes()),'--output',str(audit_path)]
+     audited=subprocess.run(audit_args,cwd=root,capture_output=True,timeout=30)
+@@ -109,7 +121,8 @@ def main():
+                checkSourceSha256=sha(Path(__file__).read_bytes().replace(b'\r\n',b'\n')),
+                repeatedBuildIdentical=True,allPayloadHashesVerified=True,extractedDemoPassed=True,hostLauncherPassed=True,
+                inputsUnchanged=True,syntheticOobeIntakePassed=True,syntheticGptRecoveryPassed=True,
+-               standaloneGptRecoveryPassed=True,hybridMbrRefused=True,syntheticOnly=True,readyForApply=False)
++               standaloneGptRecoveryPassed=True,directRecoveryFilesPassed=True,
++               hybridMbrRefused=True,syntheticOnly=True,readyForApply=False)
+     (root/'release-check.json').write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8')
+     print('Portable offline release passed: repeatable archive, all hashes, extracted demo and host launcher; synthetic only.')
+ 
+diff --git a/tests/test_recovery_evidence.py b/tests/test_recovery_evidence.py
+index ffabd83..ff812ff 100644
+--- a/tests/test_recovery_evidence.py
++++ b/tests/test_recovery_evidence.py
+@@ -121,6 +121,40 @@ class RecoveryFiles(unittest.TestCase):
+         self.assertEqual(2, bad.returncode); self.assertFalse(output.exists())
+         self.assertNotIn(self.directory.name, bad.stderr); self.assertNotIn('Traceback', bad.stderr)
+ 
++    def test_cli_direct_backups_use_current_directory_and_same_receipt(self):
++        inventory = self.root/'inventory.json'
++        inventory.write_text(json.dumps(self.audit), encoding='utf-8')
++        (self.root/'calibration').rename(self.root/'calibration copy.bin')
++        output = self.root/'receipt.json'
++        command = [sys.executable, '-I', '-B', str(Path(R.__file__)), '--inventory', inventory,
++                   '--output', output]
++        calibration = ['--backup', 'calibration', 'calibration copy.bin']
++        storage = ['--backup', 'affected-storage', str(self.root/'affected-storage')]
++        for flags in (calibration, calibration + calibration + storage, calibration + storage + ['--files', 'map.json']):
++            with self.subTest(flags=flags):
++                bad = subprocess.run(command + flags, cwd=self.root, capture_output=True, text=True)
++                self.assertEqual(2, bad.returncode)
++                self.assertFalse(output.exists())
++        good = subprocess.run(command + calibration + storage, cwd=self.root, capture_output=True, text=True)
++        self.assertEqual(0, good.returncode, good.stderr)
++        result = json.loads(output.read_bytes())
++        self.assertEqual(result['files'], sorted(self.audit['backups'], key=lambda backup: backup['kind']))
++        self.assertTrue(result['fileBytesMatchedSuppliedInventory'])
++        self.assertFalse(result['readyForApply'])
++        self.assertNotIn('calibration copy.bin', output.read_text(encoding='utf-8'))
++
++    def test_cli_refuses_occupied_receipt_before_reading_inputs(self):
++        output = self.root/'receipt.json'
++        output.write_bytes(b'original')
++        argv = ['recovery_evidence.py', '--inventory', 'inventory.json', '--output', str(output),
++                '--backup', 'calibration', 'calibration.bin']
++        with patch.object(sys, 'argv', argv), patch.object(R.preparation, 'read_input') as read:
++            with self.assertRaises(SystemExit) as stopped:
++                R.main()
++        self.assertEqual(2, stopped.exception.code)
++        read.assert_not_called()
++        self.assertEqual(b'original', output.read_bytes())
++
+ 
+ def stat_mode():
+     import stat
+-- 
+2.56.1.windows.1
+

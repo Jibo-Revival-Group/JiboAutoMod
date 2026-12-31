@@ -1,0 +1,1 @@
+{"allowIsolatedHttp":false,"certificatePolicy":"preserve-existing","credentialsRegion":"api","hubOrigin":"https://hub.example.test:9443","jetstream":{"sha256":"659a5b725f7f0c7f7c0a4d58a2a9709fa6582ced032cb10f70441fdecb9a08bc","sizeBytes":343},"schema":"openjibo.endpoint-preview-input.v1","targetSha256":"508ba4c0773f26ed01cc6c39938dc689dca0e646d34d980365b4269ae0eb83f4"}

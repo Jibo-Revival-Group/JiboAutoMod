@@ -1,0 +1,1 @@
+{"credentialsPartition":"var-test","diskSectors":4096,"fullStorage":{"sha256":"1266d3c1c3f5a642cc64e05b41c8ff4d4c3be8b678bd94cbdee7175b0e8e31fd","sizeBytes":2097152},"gptPrefix":{"sha256":"435d4cb64526506bb5b9d1bee7ec2a8acfa20f7c398dae74e767fee1c8487a01","sizeBytes":17408},"schema":"openjibo.oobe-intake-input.v1"}

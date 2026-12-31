@@ -1,0 +1,1 @@
+{"HubClient":{"region-settings":{"api":{"entrypoint_hostname":"api.jibo.com","entrypoint_port":443,"hub_hostname":"hub.jibo.com","hub_port":443,"hub_secure":true},"stock-other":{"hub_hostname":"preserve.example.test"}},"retryCount":3},"OtherSubsystem":{"numbers":[1,true,1.5,null],"privateFixture":"PRIVATE_INPUT_FIXTURE","unicode":"\u2603"}}

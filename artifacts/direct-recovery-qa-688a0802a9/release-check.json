@@ -1,0 +1,19 @@
+{
+  "schema": "openjibo.offline-review-release-check.v1",
+  "sourceRevision": "e0053aa8977bb27001f38045be47ce37749a8e01",
+  "archiveSha256": "0d83886018075763339de8b9bedbd4da823ed5fef4f9e23387584f009d732a27",
+  "builderSourceSha256": "5b08d700688a34928c3b037c64a268fb2469deff271b140fc4e6da3a49ca4883",
+  "checkSourceSha256": "9c19ef36a11ecf5974834d092135302519298cfc173a724c995ed4b7580eb469",
+  "repeatedBuildIdentical": true,
+  "allPayloadHashesVerified": true,
+  "extractedDemoPassed": true,
+  "hostLauncherPassed": true,
+  "inputsUnchanged": true,
+  "syntheticOobeIntakePassed": true,
+  "syntheticGptRecoveryPassed": true,
+  "standaloneGptRecoveryPassed": true,
+  "directRecoveryFilesPassed": true,
+  "hybridMbrRefused": true,
+  "syntheticOnly": true,
+  "readyForApply": false
+}

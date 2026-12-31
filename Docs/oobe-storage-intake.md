@@ -36,6 +36,13 @@ The fixed partition-root path is `/jibo/credentials.json`. Actual `/var` mount
 mapping and installed release remain unverified. No external credential file,
 region input, calibration claim or supplied positive report is accepted.
 
+If the credential entry is absent, keep the typed result and the image hash
+with the recovery record. The credentialed review also requires the exact
+retained Jetstream configuration from the same image. If that file is absent,
+record the checked partition and path separately and stop before the
+credentialed review. A config from another robot or root slot cannot establish
+which configuration this image used.
+
 ## Run
 
 ```powershell

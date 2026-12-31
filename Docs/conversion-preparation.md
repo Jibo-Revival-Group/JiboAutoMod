@@ -74,9 +74,10 @@ For isolated self-hosting, a target input can be:
 
 The address is a documentation example; replace it with the selected server's
 robot-reachable origin. Origins cannot contain credentials, queries, fragments
-or paths. Loopback/unspecified origins are rejected because they do not name the
-selected server from a robot's perspective. The planner does not prove reachability
-or set any robot endpoint.
+or paths. Use a valid DNS name, canonical IPv4 address, or bracketed IPv6 address.
+The planner rejects ambiguous numeric hostnames, malformed authorities and
+loopback or unspecified addresses. It preserves the accepted origin exactly in
+the plan. Reachability and installed endpoint compatibility require separate checks.
 
 `hybrid` and `managed` modes require HTTPS and an explicit provider ID. They
 record that provider onboarding is required, but do not create a session or
