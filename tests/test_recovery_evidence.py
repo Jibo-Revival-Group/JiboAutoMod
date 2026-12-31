@@ -121,6 +121,40 @@ class RecoveryFiles(unittest.TestCase):
         self.assertEqual(2, bad.returncode); self.assertFalse(output.exists())
         self.assertNotIn(self.directory.name, bad.stderr); self.assertNotIn('Traceback', bad.stderr)
 
+    def test_cli_direct_backups_use_current_directory_and_same_receipt(self):
+        inventory = self.root/'inventory.json'
+        inventory.write_text(json.dumps(self.audit), encoding='utf-8')
+        (self.root/'calibration').rename(self.root/'calibration copy.bin')
+        output = self.root/'receipt.json'
+        command = [sys.executable, '-I', '-B', str(Path(R.__file__)), '--inventory', inventory,
+                   '--output', output]
+        calibration = ['--backup', 'calibration', 'calibration copy.bin']
+        storage = ['--backup', 'affected-storage', str(self.root/'affected-storage')]
+        for flags in (calibration, calibration + calibration + storage, calibration + storage + ['--files', 'map.json']):
+            with self.subTest(flags=flags):
+                bad = subprocess.run(command + flags, cwd=self.root, capture_output=True, text=True)
+                self.assertEqual(2, bad.returncode)
+                self.assertFalse(output.exists())
+        good = subprocess.run(command + calibration + storage, cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(0, good.returncode, good.stderr)
+        result = json.loads(output.read_bytes())
+        self.assertEqual(result['files'], sorted(self.audit['backups'], key=lambda backup: backup['kind']))
+        self.assertTrue(result['fileBytesMatchedSuppliedInventory'])
+        self.assertFalse(result['readyForApply'])
+        self.assertNotIn('calibration copy.bin', output.read_text(encoding='utf-8'))
+
+    def test_cli_refuses_occupied_receipt_before_reading_inputs(self):
+        output = self.root/'receipt.json'
+        output.write_bytes(b'original')
+        argv = ['recovery_evidence.py', '--inventory', 'inventory.json', '--output', str(output),
+                '--backup', 'calibration', 'calibration.bin']
+        with patch.object(sys, 'argv', argv), patch.object(R.preparation, 'read_input') as read:
+            with self.assertRaises(SystemExit) as stopped:
+                R.main()
+        self.assertEqual(2, stopped.exception.code)
+        read.assert_not_called()
+        self.assertEqual(b'original', output.read_bytes())
+
 
 def stat_mode():
     import stat

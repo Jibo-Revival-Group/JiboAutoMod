@@ -18,7 +18,19 @@ calibration and affected-storage or full-storage. Do not generate expected hashe
 from a damaged copy merely to make the comparison pass. The checker requires a
 path for every declared backup and refuses missing or extra kinds.
 
-Create a separate local file map. This example uses relative paths, resolved
+For a one-time check, give each backup path directly. Relative paths in this
+form start from the current directory. Quote paths with spaces.
+
+```powershell
+py -3 recovery_evidence.py --inventory inventory.json --backup calibration "backups/calibration.bin" --backup full-storage "backups/full storage.bin" --output recovery-check-001.json
+```
+
+On macOS and Linux use `python3` in place of `py -3`. Match the kinds in your
+inventory. For example, use `--backup affected-storage PATH` if the inventory
+declares that kind. If it declares both storage kinds, supply both.
+
+For a repeatable check, use `--files` with a local file map instead of
+`--backup`. This example uses relative paths, resolved
 against the directory containing the map, independently of the current directory:
 
 ```json
@@ -47,7 +59,8 @@ py -3 recovery_evidence.py --inventory inventory.json --files recovery-files.jso
 python3 recovery_evidence.py --inventory inventory.json --files recovery-files.json --output recovery-check-001.json
 ```
 
-Choose a new output in an existing directory. Exit 0 means all declared file
+Choose a new output in an existing directory. The checker refuses an occupied
+receipt path before hashing the backups. Exit 0 means all declared file
 bytes matched and a receipt was exported. Exit 2 means the check or export was
 refused. Existing receipts are never overwritten, and failed checks export no
 receipt. Errors are bounded and do not echo paths or input values. Large images

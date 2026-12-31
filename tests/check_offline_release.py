@@ -68,6 +68,18 @@ def main():
     assert recovery['fullStorage']['sha256']==sha((extracted/'demo/retained/full-storage.bin').read_bytes())
     audit_path=root/'standalone-gpt-recovery.json'
     disk=extracted/'demo/retained/full-storage.bin'
+    retained = disk.parent
+    file_map = json.loads((retained/'recovery-files.json').read_bytes())
+    receipt_path = root/'direct-recovery-check.json'
+    recovery_cmd = [sys.executable, '-I', '-B', str(extracted/'recovery_evidence.py'),
+                    '--inventory', str(retained/'inventory.json'), '--output', str(receipt_path)]
+    for item in file_map['files']:
+        recovery_cmd.extend(['--backup', item['kind'], str(retained/item['path'])])
+    checked = subprocess.run(recovery_cmd, cwd=root, capture_output=True, timeout=30)
+    assert checked.returncode == 0, checked.stderr
+    direct = json.loads(receipt_path.read_bytes())
+    assert direct['fileBytesMatchedSuppliedInventory'] and not direct['readyForApply']
+    assert all('path' not in file for file in direct['files'])
     audit_args=[sys.executable,'-I','-B',str(extracted/'gpt_recovery.py'),'--full-storage',str(disk),
                 '--disk-sectors','4096','--expected-sha256',sha(disk.read_bytes()),'--output',str(audit_path)]
     audited=subprocess.run(audit_args,cwd=root,capture_output=True,timeout=30)
@@ -109,7 +121,8 @@ def main():
                checkSourceSha256=sha(Path(__file__).read_bytes().replace(b'\r\n',b'\n')),
                repeatedBuildIdentical=True,allPayloadHashesVerified=True,extractedDemoPassed=True,hostLauncherPassed=True,
                inputsUnchanged=True,syntheticOobeIntakePassed=True,syntheticGptRecoveryPassed=True,
-               standaloneGptRecoveryPassed=True,hybridMbrRefused=True,syntheticOnly=True,readyForApply=False)
+               standaloneGptRecoveryPassed=True,directRecoveryFilesPassed=True,
+               hybridMbrRefused=True,syntheticOnly=True,readyForApply=False)
     (root/'release-check.json').write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8')
     print('Portable offline release passed: repeatable archive, all hashes, extracted demo and host launcher; synthetic only.')
 
