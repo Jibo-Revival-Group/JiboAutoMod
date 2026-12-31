@@ -47,9 +47,11 @@ choose the one for your computer:
 
 ## Candidate status and help
 
-The Windows candidate's frozen and extracted checks passed using its bundled
-Python runtime. Other platform candidates are offered only after their matching
-build and launch checks pass. These checks cover the sample app, not a robot.
+The [Dev package checks](https://github.com/Jibo-Revival-Group/JiboAutoMod/actions/runs/52127195965)
+passed for Windows x64, macOS Intel, macOS Apple Silicon, and Linux x64 at
+revision `f13d095c`. Each job built and checked the packaged and extracted
+sample app. The packages are CI candidates for the demo.
+
 Candidate packages are unsigned, and the macOS app is not notarized. If your
 computer blocks an app or shows a security warning, stop and send the message to
 the project maintainers. Do not turn off security settings or bypass the warning.
